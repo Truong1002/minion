@@ -21,7 +21,7 @@ docker compose up -d --build
 Nhân vật nhỏ trong khung tranh giơ tay bắn từng trái tim ("biu"). Mỗi trái tim bay theo đường vòng cung tới đúng ô của nó, và 74 trái tim nhỏ ghép lại thành một trái tim lớn. Ghép xong thì trái tim lớn đập thình thịch, dòng chữ "I miss you" hiện lên bên dưới, và nút **Bắn lại ❤** hiện ra để xem lại từ đầu.
 
 - Hình trái tim lớn được khai báo bằng mảng `SHAPE` trong `script.js`: mỗi dấu `#` là một trái tim nhỏ, sửa mảng này là đổi được hình.
-- Tốc độ bắn chỉnh ở `SHOT_GAP` (khoảng cách giữa hai phát), còn thời gian bay chỉnh ở `FLIGHT`.
+- Tốc độ bắn chỉnh ở `SHOT_GAP` (khoảng cách giữa hai phát), thời gian bay chỉnh ở `FLIGHT`, còn `AFTER_PAUSE` là quãng nghỉ sau khi tim cuối đáp xuống rồi mới hiện "I miss you".
 
 | File | Vai trò |
 | --- | --- |

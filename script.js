@@ -22,8 +22,9 @@
     const ROWS = SHAPE.length;
 
     const START_DELAY = 500; // ms trước phát bắn đầu tiên
-    const SHOT_GAP = 95;     // ms giữa hai phát bắn
-    const FLIGHT = 850;      // ms một trái tim bay tới chỗ
+    const SHOT_GAP = 55;     // ms giữa hai phát bắn
+    const FLIGHT = 700;      // ms một trái tim bay tới chỗ
+    const AFTER_PAUSE = 450; // ms nghỉ sau khi tim cuối đáp rồi mới hiện "I miss you"
 
     const love = document.getElementById('love');
     const hand = document.getElementById('hand');
@@ -46,6 +47,7 @@
     });
 
     let timers = [];
+    let run = 0; // số lượt bắn, để lượt cũ không gọi finish khi đã bấm "Bắn lại"
 
     // Tâm bàn tay, tính theo toạ độ của lưới tim
     function handPoint() {
@@ -68,7 +70,7 @@
         const lift = 30 + Math.abs(dx) * 0.25; // bay vòng cung lên trên
 
         el.classList.add('shown');
-        el.animate([
+        const flight = el.animate([
             { transform: `translate(${dx}px, ${dy}px) scale(0.3) rotate(-25deg)`, opacity: 0 },
             { opacity: 1, offset: 0.12 },
             { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - lift}px) scale(0.8) rotate(10deg)`, offset: 0.5 },
@@ -78,6 +80,7 @@
 
         kick(arm, 'recoil');
         kick(biu, 'pop');
+        return flight;
     }
 
     function finish() {
@@ -87,6 +90,7 @@
     }
 
     function play() {
+        const id = ++run;
         timers.forEach(clearTimeout);
         timers = [];
         replayBtn.disabled = true;
@@ -97,10 +101,17 @@
             el.classList.remove('shown');
         });
 
+        const last = hearts.length - 1;
         hearts.forEach((el, i) => {
-            timers.push(setTimeout(() => shoot(el), START_DELAY + i * SHOT_GAP));
+            timers.push(setTimeout(() => {
+                const flight = shoot(el);
+                if (i !== last) return;
+                // Chỉ hiện "I miss you" khi tim cuối cùng đã thật sự đáp xuống
+                flight.finished.then(() => {
+                    if (id === run) timers.push(setTimeout(finish, AFTER_PAUSE));
+                }, () => {}); // bị huỷ do bấm "Bắn lại" thì bỏ qua
+            }, START_DELAY + i * SHOT_GAP));
         });
-        timers.push(setTimeout(finish, START_DELAY + hearts.length * SHOT_GAP + FLIGHT));
     }
 
     replayBtn.addEventListener('click', play);
