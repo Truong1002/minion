@@ -30,7 +30,6 @@
     const arm = document.getElementById('arm');
     const biu = document.getElementById('biu');
     const replayBtn = document.getElementById('replay');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Rải các ô tim vào lưới (vị trí theo %, nên tự co giãn theo khung)
     const hearts = [];
@@ -94,12 +93,6 @@
             el.getAnimations().forEach((a) => a.cancel());
             el.classList.remove('shown');
         });
-
-        if (reduceMotion) {
-            hearts.forEach((el) => el.classList.add('shown'));
-            finish();
-            return;
-        }
 
         hearts.forEach((el, i) => {
             timers.push(setTimeout(() => shoot(el), START_DELAY + i * SHOT_GAP));

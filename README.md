@@ -22,7 +22,6 @@ Nhân vật nhỏ trong khung tranh giơ tay bắn từng trái tim ("biu"). M�
 
 - Hình trái tim lớn được khai báo bằng mảng `SHAPE` trong `script.js`: mỗi dấu `#` là một trái tim nhỏ, sửa mảng này là đổi được hình.
 - Tốc độ bắn chỉnh ở `SHOT_GAP` (khoảng cách giữa hai phát), còn thời gian bay chỉnh ở `FLIGHT`.
-- Ai bật chế độ giảm chuyển động (prefers-reduced-motion) sẽ thấy trái tim hiện ngay, không có hiệu ứng bay.
 
 | File | Vai trò |
 | --- | --- |
