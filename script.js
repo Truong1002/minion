@@ -30,6 +30,7 @@
     const arm = document.getElementById('arm');
     const biu = document.getElementById('biu');
     const replayBtn = document.getElementById('replay');
+    const miss = document.getElementById('miss');
 
     // Rải các ô tim vào lưới (vị trí theo %, nên tự co giãn theo khung)
     const hearts = [];
@@ -81,6 +82,7 @@
 
     function finish() {
         love.classList.add('beating');
+        miss.classList.add('show');
         replayBtn.disabled = false;
     }
 
@@ -89,6 +91,7 @@
         timers = [];
         replayBtn.disabled = true;
         love.classList.remove('beating');
+        miss.classList.remove('show');
         hearts.forEach((el) => {
             el.getAnimations().forEach((a) => a.cancel());
             el.classList.remove('shown');

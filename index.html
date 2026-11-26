@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Heart Of Love - Trái tim cho tình yêu</title>
+    <title>Gửi em yêu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Cả hai font đều có đủ dấu tiếng Việt -->
@@ -14,11 +14,12 @@
 
 <body>
     <main class="stage">
-        <h1 class="title">Heart Of Love</h1>
+        <h1 class="title">Gửi em yêu</h1>
 
         <section class="card" aria-label="Trái tim cho tình yêu">
             <!-- Trái tim lớn: script.js rải các ô .heart vào đây -->
             <div class="love block" id="love" aria-hidden="true"></div>
+            <p class="miss" id="miss">I miss you</p>
 
             <!-- Nhân vật bắn tim "biu" -->
             <svg class="buddy" viewBox="0 0 220 240" aria-hidden="true">
@@ -51,7 +52,6 @@
         </section>
 
         <button class="replay" id="replay" type="button" disabled>Bắn lại ❤</button>
-        <p class="caption">Trái tim cho tình yêu 📌</p>
     </main>
 
     <script src="script.js"></script>

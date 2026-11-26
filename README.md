@@ -1,6 +1,6 @@
-# Heart Of Love ❤️
+# Gửi em yêu ❤️
 
-Trang web nhỏ "Trái tim cho tình yêu": một nhân vật bắn từng trái tim nhỏ, các trái tim ghép lại thành một trái tim lớn biết đập.
+Trang web nhỏ: một nhân vật bắn từng trái tim nhỏ, các trái tim ghép lại thành một trái tim lớn biết đập, kèm dòng chữ "I miss you".
 
 ## 🚀 Hướng dẫn chạy bằng Docker
 
@@ -18,7 +18,7 @@ docker compose up -d --build
 
 ## ❤️ Trang hoạt động thế nào
 
-Nhân vật nhỏ trong khung tranh giơ tay bắn từng trái tim ("biu"). Mỗi trái tim bay theo đường vòng cung tới đúng ô của nó, và 74 trái tim nhỏ ghép lại thành một trái tim lớn. Ghép xong thì trái tim lớn đập thình thịch, và nút **Bắn lại ❤** hiện ra để xem lại từ đầu.
+Nhân vật nhỏ trong khung tranh giơ tay bắn từng trái tim ("biu"). Mỗi trái tim bay theo đường vòng cung tới đúng ô của nó, và 74 trái tim nhỏ ghép lại thành một trái tim lớn. Ghép xong thì trái tim lớn đập thình thịch, dòng chữ "I miss you" hiện lên bên dưới, và nút **Bắn lại ❤** hiện ra để xem lại từ đầu.
 
 - Hình trái tim lớn được khai báo bằng mảng `SHAPE` trong `script.js`: mỗi dấu `#` là một trái tim nhỏ, sửa mảng này là đổi được hình.
 - Tốc độ bắn chỉnh ở `SHOT_GAP` (khoảng cách giữa hai phát), còn thời gian bay chỉnh ở `FLIGHT`.

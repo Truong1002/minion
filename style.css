@@ -37,6 +37,7 @@ body {
 /* Khung tranh sáng màu */
 .card {
     position: relative;
+    container-type: inline-size;
     width: min(92vw, 560px, calc((100svh - 230px) * 1.5));
     min-width: 280px;
     aspect-ratio: 3 / 2;
@@ -47,14 +48,15 @@ body {
 
 /* ---------- Trái tim lớn ---------- */
 /* Lưới 11 cột x 10 hàng ô vuông nằm ở nửa phải khung tranh.
-   margin-top tính theo % bề rộng: cao lưới = 56% * 10/11 = 50.9%, nên lùi một nửa. */
+   margin-top tính theo % bề rộng: cao lưới = 56% * 10/11 = 50.9%; lùi hơn nửa một chút
+   để chừa chỗ cho chữ "I miss you" bên dưới. */
 .love.block {
     position: absolute;
     right: 6%;
     top: 50%;
     width: 56%;
     aspect-ratio: 11 / 10;
-    margin-top: -25.45%;
+    margin-top: -28.5%;
     transform-origin: 50% 45%;
 }
 
@@ -75,6 +77,29 @@ body {
 .love.beating {
     animation: beat 1.3s ease-in-out infinite;
     filter: drop-shadow(0 6px 14px rgba(200, 16, 52, 0.35));
+}
+
+/* Chữ "I miss you" dưới trái tim: hiện khi ghép xong, đập cùng nhịp */
+.miss {
+    position: absolute;
+    right: 6%;
+    width: 56%;
+    top: 50%;
+    margin-top: 24.5%;
+    text-align: center;
+    font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+    font-size: 6.4cqw;
+    line-height: 1;
+    color: #c40908;
+    opacity: 0;
+    transform: translateY(40%);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.miss.show {
+    opacity: 1;
+    transform: translateY(0);
+    animation: beat 1.3s ease-in-out 0.8s infinite;
 }
 
 @keyframes beat {
@@ -182,9 +207,4 @@ body {
 .replay:disabled {
     opacity: 0;
     pointer-events: none;
-}
-
-.caption {
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.75);
 }
