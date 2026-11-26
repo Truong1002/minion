@@ -1,363 +1,197 @@
 /* ==========================================
-   MINION 2D FULLSCREEN DRAWING - STYLESHEET
+   HEART OF LOVE - STYLESHEET
    ========================================== */
-
-:root {
-    --primary-yellow: #FFE838;
-    --dark-yellow: #F7C910;
-    --denim-blue: #2365BF;
-    --dark-blue: #164387;
-    --accent-red: #FF4757;
-    --card-bg: rgba(15, 23, 42, 0.92);
-    --card-border: rgba(255, 232, 56, 0.5);
-    --text-color: #f8fafc;
-}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Baloo 2', 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 body {
     min-height: 100vh;
-    width: 100vw;
-    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
-    overflow: hidden;
-    position: relative;
-    color: var(--text-color);
+    min-height: 100svh;
+    background: radial-gradient(circle at 50% 40%, #2a2830 0%, #16151a 70%);
+    color: #fff;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+    display: grid;
+    place-items: center;
+    overflow-x: hidden;
 }
 
-/* Fullscreen Canvases */
-#particle-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 1;
-    pointer-events: none;
-}
-
-#mainArtCanvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 10;
-    pointer-events: none;
-}
-
-#confetti-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    pointer-events: none;
-    z-index: 2000;
-}
-
-/* Request Card Overlay */
-.main-wrapper {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+.stage {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    padding: 20px;
-    z-index: 200;
-    pointer-events: none;
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    gap: clamp(14px, 3vh, 26px);
+    padding: 24px 0;
 }
 
-.main-wrapper.hidden {
-    opacity: 0 !important;
-    pointer-events: none !important;
-    visibility: hidden !important;
-    transform: scale(0.9);
-}
-
-/* Nút Bắt Đầu */
-.btn-start {
-    pointer-events: auto !important;
-    position: relative;
-    z-index: 230;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 18px 46px;
-    font-size: 1.4rem;
-    font-weight: 800;
+.title {
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(2rem, 7vw, 3.2rem);
     letter-spacing: 0.01em;
-    color: var(--dark-blue);
-    background: linear-gradient(135deg, #FFE838 0%, #F7C910 100%);
+}
+
+/* Khung tranh sáng màu */
+.card {
+    position: relative;
+    width: min(92vw, 560px, calc((100svh - 230px) * 1.5));
+    min-width: 280px;
+    aspect-ratio: 3 / 2;
+    background: #fbf3f1;
+    border-radius: clamp(22px, 7%, 42px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Trái tim lớn ---------- */
+/* Lưới 11 cột x 10 hàng ô vuông nằm ở nửa phải khung tranh.
+   margin-top tính theo % bề rộng: cao lưới = 56% * 10/11 = 50.9%, nên lùi một nửa. */
+.love.block {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    width: 56%;
+    aspect-ratio: 11 / 10;
+    margin-top: -25.45%;
+    transform-origin: 50% 45%;
+}
+
+.love.block div {
+    position: absolute;
+    width: calc(100% / 11);
+    height: calc(100% / 10);
+    background: url("images/heart.svg") no-repeat center;
+    background-size: 92%;
+    visibility: hidden;
+    will-change: transform;
+}
+
+.love.block div.shown {
+    visibility: visible;
+}
+
+.love.beating {
+    animation: beat 1.3s ease-in-out infinite;
+    filter: drop-shadow(0 6px 14px rgba(200, 16, 52, 0.35));
+}
+
+@keyframes beat {
+    0%, 60%, 100% { transform: scale(1); }
+    15% { transform: scale(1.08); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.05); }
+}
+
+/* ---------- Nhân vật "biu" ---------- */
+.buddy {
+    position: absolute;
+    left: 2%;
+    bottom: 5%;
+    width: 33%;
+    overflow: visible;
+    animation: bob 2.4s ease-in-out infinite;
+}
+
+.buddy .ink path,
+.buddy .ink circle {
+    fill: none;
+    stroke: #2b2b2b;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.buddy .ink .fill {
+    fill: #fff;
+}
+
+.buddy .eye {
+    fill: #2b2b2b;
+}
+
+.buddy .cheek {
+    fill: #ffb3c1;
+    opacity: 0.85;
+}
+
+.buddy .mini-heart {
+    fill: #f8b4c4;
+    stroke: #e0607e;
+    stroke-width: 2.4;
+}
+
+#biu {
+    font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+    font-size: 34px;
+    fill: #2b2b2b;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+#arm {
+    transform-box: view-box;
+    transform-origin: 100px 136px;
+}
+
+#arm.recoil {
+    animation: recoil 0.18s ease-out;
+}
+
+#biu.pop {
+    animation: pop 0.25s ease-out;
+}
+
+@keyframes recoil {
+    50% { transform: rotate(-7deg); }
+}
+
+@keyframes pop {
+    40% { transform: scale(1.25) rotate(-6deg); }
+}
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3%); }
+}
+
+/* ---------- Nút & chú thích ---------- */
+.replay {
+    font: inherit;
+    font-weight: 500;
+    font-size: 1rem;
+    color: #fff;
+    background: #c40908;
     border: none;
     border-radius: 999px;
-    cursor: pointer !important;
-    user-select: none;
-    animation: startGlow 2.2s ease-in-out infinite;
-    transition: transform 0.2s ease;
+    padding: 10px 26px;
+    cursor: pointer;
+    transition: opacity 0.4s ease, transform 0.2s ease;
 }
 
-.btn-start:hover {
-    transform: translateY(-3px) scale(1.04);
+.replay:hover {
+    transform: translateY(-2px);
 }
 
-.btn-start:active {
-    transform: scale(0.97);
+.replay:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
 }
 
-.btn-start:focus-visible {
-    outline: 3px solid #ffffff;
-    outline-offset: 4px;
-}
-
-.btn-start-icon {
-    font-size: 1.3em;
-    line-height: 1;
-}
-
-/* Bút Chì Di Chuyển Trên Màn Hình */
-.pencil-tool {
-    position: fixed;
-    z-index: 1500;
-    width: 48px;
-    height: 48px;
+.replay:disabled {
+    opacity: 0;
     pointer-events: none;
-    top: 0;
-    left: 0;
-    transition: transform 0.04s linear;
 }
 
-.pencil-tool.hidden {
-    display: none !important;
-}
-
-.pencil-icon {
-    font-size: 2.6rem;
-    display: block;
-    transform: rotate(-35deg);
-    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.8));
-    animation: wigglePencil 0.18s infinite alternate ease-in-out;
-}
-
-.pencil-lead-glow {
-    position: absolute;
-    bottom: 0px;
-    left: 0px;
-    width: 10px;
-    height: 10px;
-    background: #FFE838;
-    border-radius: 50%;
-    box-shadow: 0 0 14px 4px #FFE838, 0 0 24px 8px #FF4757;
-}
-
-/* Floating Reset Button */
-.floating-reset-btn {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 9999;
-    pointer-events: auto !important;
-    background: rgba(15, 23, 42, 0.88);
-    backdrop-filter: blur(8px);
-    color: var(--primary-yellow);
-    border: 1px solid rgba(255, 232, 56, 0.5);
-    padding: 10px 22px;
-    border-radius: 25px;
-    font-weight: 700;
+.caption {
     font-size: 0.95rem;
-    cursor: pointer !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.75);
 }
 
-.floating-reset-btn:hover {
-    background: var(--denim-blue);
-    color: white;
-    transform: scale(1.06);
-}
-
-.floating-reset-btn.hidden {
-    display: none !important;
-}
-
-/* Badge Tien Trinh Phac Chi Tren Cung */
-.draw-status-badge {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1600;
-    min-width: 280px;
-    padding: 10px 18px 12px;
-    border-radius: 18px;
-    background: rgba(15, 23, 42, 0.88);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 232, 56, 0.35);
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
-    pointer-events: none;
-}
-
-.draw-status-badge.hidden {
-    display: none !important;
-}
-
-.badge-content {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--text-color);
-}
-
-.badge-content .pencil-indicator {
-    font-size: 1.1rem;
-    animation: wigglePencil 0.18s infinite alternate ease-in-out;
-}
-
-.badge-content .status-title {
-    flex: 1;
-    white-space: nowrap;
-}
-
-.badge-content .status-percent {
-    color: var(--primary-yellow);
-    font-variant-numeric: tabular-nums;
-}
-
-.progress-bar-mini {
-    margin-top: 8px;
-    height: 4px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    overflow: hidden;
-}
-
-.progress-fill-mini {
-    width: 0%;
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--primary-yellow), var(--dark-yellow));
-    box-shadow: 0 0 10px rgba(255, 232, 56, 0.7);
-    transition: width 0.12s linear;
-}
-
-/* Keyframes */
-@keyframes wigglePencil {
-    0% { transform: rotate(-30deg) translateY(0); }
-    100% { transform: rotate(-44deg) translateY(-6px); }
-}
-
-@keyframes startGlow {
-    0%, 100% { box-shadow: 0 10px 28px rgba(247, 201, 16, 0.45), 0 0 0 0 rgba(255, 232, 56, 0.55); }
-    50%      { box-shadow: 0 12px 34px rgba(247, 201, 16, 0.6), 0 0 0 18px rgba(255, 232, 56, 0); }
-}
-
-/* ==========================================
-   RESPONSIVE - DIEN THOAI & MAY TINH BANG
-   ========================================== */
-
-/* Chieu cao dong cua trinh duyet di dong (thanh dia chi an/hien) */
-body {
-    min-height: 100dvh;
-}
-
-#particle-canvas,
-#confetti-canvas,
-#mainArtCanvas {
-    height: 100dvh;
-}
-
-/* Tranh khung xanh nhay khi cham tren mobile */
-.btn-start,
-.floating-reset-btn {
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-}
-
-@media (max-width: 600px) {
-    .main-wrapper {
-        padding: 16px;
-    }
-
-    .btn-start {
-        font-size: 1.22rem;
-        padding: 16px 38px;
-    }
-
-    /* Badge tien trinh: tran ngang, khong con de chong len nut Thu Lai */
-    .draw-status-badge {
-        left: 12px;
-        right: 12px;
-        min-width: 0;
-        width: auto;
-        transform: none;
-        top: calc(12px + env(safe-area-inset-top, 0px));
-        padding: 9px 14px 11px;
-        border-radius: 14px;
-    }
-
-    .badge-content {
-        font-size: 0.82rem;
-        gap: 8px;
-    }
-
-    .badge-content .status-title {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    /* Nut Thu Lai xuong goc duoi phai, khoi dam vao badge */
-    .floating-reset-btn {
-        top: auto;
-        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-        right: 16px;
-        padding: 11px 20px;
-        font-size: 0.9rem;
-    }
-
-    .pencil-icon {
-        font-size: 2rem;
-    }
-
-    .pencil-tool {
-        width: 38px;
-        height: 38px;
-    }
-}
-
-/* May rat hep (iPhone SE, Galaxy A...) */
-@media (max-width: 360px) {
-    .btn-start {
-        font-size: 1.1rem;
-        padding: 14px 30px;
-    }
-
-    .badge-content .status-percent {
-        font-size: 0.8rem;
-    }
-}
-
-/* Dien thoai xoay ngang: man hinh thap */
-@media (max-height: 520px) and (orientation: landscape) {
-    .draw-status-badge {
-        padding: 7px 14px 9px;
-    }
-}
-
-/* Nguoi dung tat hieu ung chuyen dong */
 @media (prefers-reduced-motion: reduce) {
-    .pencil-icon,
-    .btn-start {
-        animation: none !important;
+    .buddy,
+    .love.beating {
+        animation: none;
     }
 }

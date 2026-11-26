@@ -4,56 +4,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Chúc Mừng Sinh Nhật - Tranh Vẽ Tay</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts -->
+    <title>Heart Of Love - Trái tim cho tình yêu</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Cả hai font đều có đủ dấu tiếng Việt -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;1,600&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <main class="stage">
+        <h1 class="title">Heart Of Love</h1>
 
-    <!-- Canvas hạt lung linh nền -->
-    <canvas id="particle-canvas"></canvas>
+        <section class="card" aria-label="Trái tim cho tình yêu">
+            <!-- Trái tim lớn: script.js rải các ô .heart vào đây -->
+            <div class="love block" id="love" aria-hidden="true"></div>
 
-    <!-- Canvas pháo hoa ăn mừng -->
-    <canvas id="confetti-canvas"></canvas>
+            <!-- Nhân vật bắn tim "biu" -->
+            <svg class="buddy" viewBox="0 0 220 240" aria-hidden="true">
+                <g class="ink">
+                    <!-- thân -->
+                    <path class="fill" d="M56 118 C46 146 44 176 52 198 L50 226 Q58 232 66 226 L70 204 Q78 207 86 204 L90 226 Q98 232 106 226 L104 198 C112 176 110 146 100 118 Z" />
+                    <!-- tay trái buông thõng -->
+                    <path d="M57 142 Q42 160 48 182" />
+                    <!-- đầu -->
+                    <circle class="fill" cx="78" cy="74" r="50" />
+                    <ellipse class="eye" cx="62" cy="72" rx="3.6" ry="5" />
+                    <ellipse class="eye" cx="94" cy="72" rx="3.6" ry="5" />
+                    <ellipse class="cheek" cx="51" cy="88" rx="8" ry="5" />
+                    <ellipse class="cheek" cx="105" cy="88" rx="8" ry="5" />
+                    <path d="M72 88 Q78 94 84 88" />
+                    <!-- tay phải giơ ra bắn tim -->
+                    <g id="arm">
+                        <path d="M100 136 Q130 128 156 112" />
+                        <circle class="fill" id="hand" cx="162" cy="107" r="9" />
+                        <path d="M161 98 L165 90" />
+                    </g>
+                </g>
+                <!-- tim nhỏ trên ngón tay -->
+                <path class="mini-heart" transform="translate(160 62) scale(.62)"
+                    d="M16 28.5C6.5 21.6 1.5 16.2 1.5 9.9 1.5 5.2 5 1.7 9.4 1.7c2.8 0 5 1.4 6.6 3.8 1.6-2.4 3.8-3.8 6.6-3.8 4.4 0 7.9 3.5 7.9 8.2 0 6.3-5 11.7-14.5 18.6z" />
+                <g transform="rotate(-12 160 146)">
+                    <text id="biu" x="140" y="152">biu</text>
+                </g>
+            </svg>
+        </section>
 
-    <!-- Canvas vẽ Minion 2D Toàn Màn Hình -->
-    <canvas id="mainArtCanvas"></canvas>
+        <button class="replay" id="replay" type="button" disabled>Bắn lại ❤</button>
+        <p class="caption">Trái tim cho tình yêu 📌</p>
+    </main>
 
-    <!-- 1. Màn hình bắt đầu -->
-    <div class="main-wrapper" id="mainWrapper">
-        <button class="btn-start" id="btnStart" type="button">
-            <span class="btn-start-icon">✏️</span> Bắt đầu
-        </button>
-    </div>
-
-    <!-- Badge Tiến Trình Vẽ Bút Chì Trên Cùng -->
-    <div class="draw-status-badge hidden" id="drawStatusBadge">
-        <div class="badge-content">
-            <span class="pencil-indicator">✏️</span>
-            <span class="status-title" id="statusTitle">Đang phác chì bức tranh...</span>
-            <span class="status-percent" id="statusPercent">0%</span>
-        </div>
-        <div class="progress-bar-mini">
-            <div class="progress-fill-mini" id="progressFillMini"></div>
-        </div>
-    </div>
-
-    <!-- Bút chì di chuyển phác họa trên màn hình -->
-    <div class="pencil-tool hidden" id="pencilTool">
-        <span class="pencil-icon">✏️</span>
-        <span class="pencil-lead-glow"></span>
-    </div>
-
-    <!-- Nút Reset góc trên bên phải -->
-    <button class="floating-reset-btn hidden" id="btnFloatingReset">
-        🔄 Thử lại
-    </button>
-
-    <script src="sketch-photo.js"></script>
     <script src="script.js"></script>
 </body>
 
